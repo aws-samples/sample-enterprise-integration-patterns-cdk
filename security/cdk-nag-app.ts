@@ -104,7 +104,11 @@ const builders: Record<string, Builder> = {
     }),
   ApiCompositionApollo: (s) => {
     const { vpc } = shared(s);
-    new lib.ApiCompositionApollo(s, 'C', { vpc, containerImage: ecs.ContainerImage.fromRegistry('apollo/test:latest') });
+    // Placeholder: this harness only synthesizes, so the image is never pulled.
+    new lib.ApiCompositionApollo(s, 'C', {
+      vpc,
+      containerImage: ecs.ContainerImage.fromRegistry('public.ecr.aws/amazonlinux/amazonlinux:2023'),
+    });
   },
   EventStreaming: (s) => void new lib.EventStreaming(s, 'C', { consumerHandler: h, consumerCode: code }),
   SagaChoreography: (s) =>

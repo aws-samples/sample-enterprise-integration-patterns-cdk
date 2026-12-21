@@ -11,7 +11,7 @@ describe('ApiCompositionApollo', () => {
     const vpc = new ec2.Vpc(stack, 'Vpc', { maxAzs: 2 });
     new ApiCompositionApollo(stack, 'Apollo', {
       vpc,
-      containerImage: ecs.ContainerImage.fromRegistry('apollo/test:latest'),
+      containerImage: ecs.ContainerImage.fromRegistry('public.ecr.aws/amazonlinux/amazonlinux:2023'),
     });
     const t = templateOf(stack);
     t.resourceCountIs('AWS::ECS::Cluster', 1);
@@ -24,7 +24,7 @@ describe('ApiCompositionApollo', () => {
     const vpc = new ec2.Vpc(stack, 'Vpc', { maxAzs: 2 });
     new ApiCompositionApollo(stack, 'Apollo', {
       vpc,
-      containerImage: ecs.ContainerImage.fromRegistry('apollo/test:latest'),
+      containerImage: ecs.ContainerImage.fromRegistry('public.ecr.aws/amazonlinux/amazonlinux:2023'),
     });
     const t = templateOf(stack);
     t.hasResourceProperties(
@@ -38,7 +38,7 @@ describe('ApiCompositionApollo', () => {
     const vpc = new ec2.Vpc(stack, 'Vpc', { maxAzs: 2 });
     new ApiCompositionApollo(stack, 'Apollo', {
       vpc,
-      containerImage: ecs.ContainerImage.fromRegistry('apollo/test:latest'),
+      containerImage: ecs.ContainerImage.fromRegistry('public.ecr.aws/amazonlinux/amazonlinux:2023'),
       desiredCount: 4,
     });
     templateOf(stack).hasResourceProperties(
@@ -54,7 +54,7 @@ describe('ApiCompositionApollo', () => {
     const vpc = new ec2.Vpc(stack, 'Vpc', { maxAzs: 2 });
     new ApiCompositionApollo(stack, 'Apollo', {
       vpc,
-      containerImage: ecs.ContainerImage.fromRegistry('apollo/test:latest'),
+      containerImage: ecs.ContainerImage.fromRegistry('public.ecr.aws/amazonlinux/amazonlinux:2023'),
     });
     templateOf(stack).hasResourceProperties(
       'AWS::ElasticLoadBalancingV2::LoadBalancer',
@@ -67,7 +67,7 @@ describe('ApiCompositionApollo', () => {
     const vpc = new ec2.Vpc(stack, 'Vpc', { maxAzs: 2 });
     new ApiCompositionApollo(stack, 'Apollo', {
       vpc,
-      containerImage: ecs.ContainerImage.fromRegistry('apollo/test:latest'),
+      containerImage: ecs.ContainerImage.fromRegistry('public.ecr.aws/amazonlinux/amazonlinux:2023'),
     });
     const t = templateOf(stack);
     const lbs = t.findResources('AWS::ElasticLoadBalancingV2::LoadBalancer');
@@ -83,7 +83,7 @@ describe('ApiCompositionApollo', () => {
       () =>
         new ApiCompositionApollo(stack, 'Apollo', {
           vpc,
-          containerImage: ecs.ContainerImage.fromRegistry('apollo/test:latest'),
+          containerImage: ecs.ContainerImage.fromRegistry('public.ecr.aws/amazonlinux/amazonlinux:2023'),
           publicLoadBalancer: true,
         }),
     ).toThrow(/plaintext HTTP/);
@@ -99,7 +99,7 @@ describe('ApiCompositionApollo', () => {
     );
     new ApiCompositionApollo(stack, 'Apollo', {
       vpc,
-      containerImage: ecs.ContainerImage.fromRegistry('apollo/test:latest'),
+      containerImage: ecs.ContainerImage.fromRegistry('public.ecr.aws/amazonlinux/amazonlinux:2023'),
       publicLoadBalancer: true,
       certificate,
     });
